@@ -1,0 +1,7 @@
+Operating systems are the quiet part of every computer. You rarely notice them when everything is working, but you are always using one. The scheduler decides which process runs next, and the memory manager decides where each program is placed. This is why a good design matters so much.
+
+Threads make a program faster only if they are used carefully. Are two threads allowed to change the same variable at the same time? No, they are not, because the result is unpredictable. A lock is the simple answer, and it is also the easiest way to slow everything down. Is it better to lock once per file or once per word? You can guess: once per file.
+
+Consider a small experiment. Ten workers read ten files, and each worker counts the words it sees. When a worker finishes, it merges its numbers into the shared totals. The island of data stays private until that moment, so there is no waiting. Your results should be the same on every run, whether you use one thread or eight.
+
+Finally, remember the tricky cases: this, his, yours and area are not the words we count. But IS, Are and YOU written in capitals are counted, and so are is, are and you with punctuation, like "is," or (you).

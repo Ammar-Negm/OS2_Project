@@ -14,9 +14,10 @@ public class DirectoryStats {
     private String longestWord = "";
     private String shortestWord = "";
 
-    public void merge(FileStats stats) {
+    /** Merges one file's stats and returns the totals as they stand right after this merge. */
+    public Snapshot merge(FileStats stats) {
         if (stats == null) {
-            return;
+            return snapshot();
         }
 
         lock.lock();
@@ -38,6 +39,9 @@ public class DirectoryStats {
                     && (shortestWord.isEmpty() || fileShortest.length() < shortestWord.length())) {
                 shortestWord = fileShortest;
             }
+
+            return new Snapshot(filesProcessed, totalWords, totalIs, totalAre,
+                    totalYou, longestWord, shortestWord);
         } finally {
             lock.unlock();
         }

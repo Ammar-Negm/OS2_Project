@@ -73,10 +73,11 @@ public class ProcessingManager {
             FileScanner scanner = new FileScanner(directory, includeSubdirs);
             scanner.scan(path -> {
                 if (!Thread.currentThread().isInterrupted()) {
-                    queue.offer(path);
+                    // notify first, so the GUI always sees a file before its result
                     if (listener != null) {
                         listener.onFileDiscovered(path.getFileName().toString());
                     }
+                    queue.offer(path);
                 }
             });
         } catch (Exception e) {
@@ -123,10 +124,10 @@ public class ProcessingManager {
             @Override
             public void onAllDone(DirectoryStats.Snapshot finalSnap) {
                 System.out.println("--- Done ---");
-                System.out.println("Files: " + finalSnap.getProcessedFiles());
+                System.out.println("Files: " + finalSnap.getFilesProcessed());
                 System.out.println("Total words: " + finalSnap.getTotalWords());
-                System.out.println("Longest: " + finalSnap.getLongest());
-                System.out.println("Shortest: " + finalSnap.getShortest());
+                System.out.println("Longest: " + finalSnap.getLongestWord());
+                System.out.println("Shortest: " + finalSnap.getShortestWord());
             }
 
             @Override
